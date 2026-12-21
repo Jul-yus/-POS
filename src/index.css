@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Dynamic Brand Accents (Default Orange, dynamically changed by body.theme-*) */
+  --brand-primary: #f97316;
+  --brand-hover: #ea580c;
+  --brand-light: #fff7ed;
+  --brand-border: #fdba74;
+  --brand-text: #ea580c;
+
+  /* Dark Theme Surfaces (100% Solid & Crisp) */
+  --bg-app: #0b0f19;
+  --bg-card: #0f172a;
+  --bg-inset: #1e293b;
+  --border-card: #334155;
+  --border-subtle: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+}
+
+/* =========================================================
+   DYNAMIC COLOR THEME PALETTES (CSS Variables)
+   ========================================================= */
+
+body.theme-orange {
+  --brand-primary: #f97316;
+  --brand-hover: #ea580c;
+  --brand-light: #fff7ed;
+  --brand-border: #fdba74;
+  --brand-text: #ea580c;
+}
+
+body.theme-emerald {
+  --brand-primary: #10b981;
+  --brand-hover: #059669;
+  --brand-light: #ecfdf5;
+  --brand-border: #a7f3d0;
+  --brand-text: #059669;
+}
+
+body.theme-blue {
+  --brand-primary: #3b82f6;
+  --brand-hover: #2563eb;
+  --brand-light: #eff6ff;
+  --brand-border: #bfdbfe;
+  --brand-text: #2563eb;
+}
+
+body.theme-purple {
+  --brand-primary: #8b5cf6;
+  --brand-hover: #7c3aed;
+  --brand-light: #f5f3ff;
+  --brand-border: #ddd6fe;
+  --brand-text: #7c3aed;
+}
+
+body.theme-rose {
+  --brand-primary: #f43f5e;
+  --brand-hover: #e11d48;
+  --brand-light: #fff1f2;
+  --brand-border: #fecdd3;
+  --brand-text: #e11d48;
+}
+
+body.theme-amber {
+  --brand-primary: #f59e0b;
+  --brand-hover: #d97706;
+  --brand-light: #fffbeb;
+  --brand-border: #fde68a;
+  --brand-text: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Dynamic Brand Utility Class Bindings */
+.text-brand,
+.text-orange-500 {
+  color: var(--brand-primary) !important;
+}
+
+.bg-brand,
+.bg-orange-500 {
+  background-color: var(--brand-primary) !important;
+  color: #ffffff !important;
+}
+
+.border-brand,
+.border-orange-500 {
+  border-color: var(--brand-primary) !important;
+}
+
+.bg-brand-soft {
+  background-color: var(--brand-light) !important;
+  color: var(--brand-text) !important;
+  border-color: var(--brand-border) !important;
+}
+
+/* Primary buttons hover */
+button.bg-orange-500:hover,
+button.bg-brand:hover {
+  background-color: var(--brand-hover) !important;
+}
+
+/* Sidebar Active State follows the selected theme */
+aside button[data-active="true"] {
+  background-color: var(--brand-primary) !important;
+  color: #ffffff !important;
+}
+
+aside button[data-active="true"] * {
+  color: #ffffff !important;
+}
+
+/* Category & Modifier Pill active */
+.category-active {
+  background-color: var(--brand-primary) !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   LIGHT MODE: 100% Solid Minimalist & Clean Overhaul
+   ========================================================= */
+
+body.light-mode {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Pure Solid White Cards - Eliminating ALL opacity / translucency */
+body.light-mode header,
+body.light-mode aside,
+body.light-mode main,
+body.light-mode .bg-slate-900,
+body.light-mode [class*="bg-slate-900"],
+body.light-mode [class*="bg-slate-950"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Inset Boxes, tables, nested chips: Solid Ultra-Light Gray */
+body.light-mode .bg-slate-800,
+body.light-mode [class*="bg-slate-800"],
+body.light-mode .bg-slate-950\/60,
+body.light-mode .bg-slate-950\/80,
+body.light-mode .bg-slate-950\/40,
+body.light-mode table thead tr {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Clean High-Contrast Borders */
+body.light-mode [class*="border-slate-"] {
+  border-color: #e2e8f0 !important;
+}
+
+/* Clean Typography in Light Mode for general body elements */
+body.light-mode .text-white,
+body.light-mode .text-slate-100,
+body.light-mode .text-slate-200 {
+  color: #0f172a !important;
+}
+
+body.light-mode .text-slate-300,
+body.light-mode .text-slate-400 {
+  color: #475569 !important;
+}
+
+body.light-mode .text-slate-500,
+body.light-mode .text-slate-600 {
+  color: #64748b !important;
+}
+
+/* SOLID ACTIVE BUTTONS & SOLID BADGES ALWAYS HAVE PURE WHITE TEXT */
+body.light-mode button.bg-brand,
+body.light-mode button.bg-brand *,
+body.light-mode button.bg-orange-500,
+body.light-mode button.bg-orange-500 *,
+body.light-mode button.bg-emerald-600,
+body.light-mode button.bg-emerald-600 *,
+body.light-mode button.bg-rose-600,
+body.light-mode button.bg-rose-600 *,
+body.light-mode button.bg-blue-600,
+body.light-mode button.bg-blue-600 *,
+body.light-mode button[data-active="true"],
+body.light-mode button[data-active="true"] *,
+body.light-mode .category-active,
+body.light-mode .category-active * {
+  color: #ffffff !important;
+}
+
+/* Inactive Sidebar Buttons in Light Mode MUST have high-contrast dark text */
+body.light-mode aside button:not([data-active="true"]) {
+  color: #475569 !important;
+  background-color: transparent !important;
+}
+
+body.light-mode aside button:not([data-active="true"]) span,
+body.light-mode aside button:not([data-active="true"]) svg {
+  color: #475569 !important;
+}
+
+body.light-mode aside button:not([data-active="true"]):hover {
+  background-color: var(--brand-light) !important;
+  color: var(--brand-text) !important;
+}
+
+body.light-mode aside button:not([data-active="true"]):hover span,
+body.light-mode aside button:not([data-active="true"]):hover svg {
+  color: var(--brand-text) !important;
+}
+
+/* Solid Clean Status Indicators & Badges (Always Pure White Text, never black) */
+body.light-mode .bg-blue-600 {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+body.light-mode .bg-amber-500 {
+  background-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+body.light-mode .bg-amber-400 {
+  background-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+body.light-mode .bg-amber-300 {
+  background-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+body.light-mode .bg-emerald-600 {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+}
+
+body.light-mode .bg-rose-600,
+body.light-mode .bg-rose-500 {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* Remove all slash opacity background overlays in light mode */
+body.light-mode [class*="bg-rose-950"],
+body.light-mode [class*="bg-rose-900"] {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+
+body.light-mode [class*="bg-amber-950"],
+body.light-mode [class*="bg-amber-900"] {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+
+body.light-mode [class*="bg-emerald-950"],
+body.light-mode [class*="bg-emerald-900"] {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+
+body.light-mode [class*="bg-orange-500/10"],
+body.light-mode [class*="bg-orange-500/20"] {
+  background-color: var(--brand-light) !important;
+  color: var(--brand-text) !important;
+  border-color: var(--brand-border) !important;
+}
+
+/* Solid Inputs */
+body.light-mode input,
+body.light-mode select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.light-mode input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Sidebar Hover & Active in Light Mode */
+body.light-mode aside button {
+  color: #475569 !important;
+}
+
+body.light-mode aside button:hover {
+  background-color: var(--brand-light) !important;
+  color: var(--brand-text) !important;
+}
+
+body.light-mode aside button[data-active="true"] {
+  background-color: var(--brand-primary) !important;
+  color: #ffffff !important;
+}
+
+body.light-mode aside button[data-active="true"] * {
+  color: #ffffff !important;
+}
+
+/* Scrollbar in Light Mode */
+body.light-mode ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Receipt Print Styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    margin: 0;
+    padding: 10px;
+    background: white !important;
+    color: black !important;
+    font-family: 'Courier New', Courier, monospace !important;
+  }
+}
